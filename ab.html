@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bike showRoom</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+        integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+        <link rel="icon" href="./leo-removebg-preview.png">
+</head>
+<style>
+    /* From Uiverse.io by StealthWorm */
+    .btn {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 13rem;
+        overflow: hidden;
+        height: 3rem;
+        background-size: 300% 300%;
+        cursor: pointer;
+        backdrop-filter: blur(1rem);
+        border-radius: 5rem;
+        transition: 0.5s;
+        animation: gradient_301 5s ease infinite;
+        border: double 4px transparent;
+        background-image: linear-gradient(#212121, #212121),
+            linear-gradient(137.48deg,
+                #ffdb3b 10%,
+                #fe53bb 45%,
+                #8f51ea 67%,
+                #0044ff 87%);
+        background-origin: border-box;
+        background-clip: content-box, border-box;
+    }
+
+    #container-stars {
+        position: absolute;
+        z-index: -1;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        transition: 0.5s;
+        backdrop-filter: blur(1rem);
+        border-radius: 5rem;
+    }
+
+    strong {
+        z-index: 2;
+        font-family: "Avalors Personal Use";
+        font-size: 12px;
+        letter-spacing: 5px;
+        color: #ffffff;
+        text-shadow: 0 0 4px white;
+    }
+
+    #glow {
+        position: absolute;
+        display: flex;
+        width: 12rem;
+    }
+
+    .circle {
+        width: 100%;
+        height: 30px;
+        filter: blur(2rem);
+        animation: pulse_3011 4s infinite;
+        z-index: -1;
+    }
+
+    .circle:nth-of-type(1) {
+        background: rgba(254, 83, 186, 0.636);
+    }
+
+    .circle:nth-of-type(2) {
+        background: rgba(142, 81, 234, 0.704);
+    }
+
+    .btn:hover #container-stars {
+        z-index: 1;
+        background-color: #212121;
+    }
+
+    .btn:hover {
+        transform: scale(1.1);
+    }
+
+    .btn:active {
+        border: double 4px #fe53bb;
+        background-origin: border-box;
+        background-clip: content-box, border-box;
+        animation: none;
+    }
+
+    .btn:active .circle {
+        background: #fe53bb;
+    }
+
+    #stars {
+        position: relative;
+        background: transparent;
+        width: 200rem;
+        height: 200rem;
+    }
+
+    #stars::after {
+        content: "";
+        position: absolute;
+        top: -10rem;
+        left: -100rem;
+        width: 100%;
+        height: 100%;
+        animation: animStarRotate 90s linear infinite;
+    }
+
+    #stars::after {
+        background-image: radial-gradient(#ffffff 1px, transparent 1%);
+        background-size: 50px 50px;
+    }
+
+    #stars::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -50%;
+        width: 170%;
+        height: 500%;
+        animation: animStar 60s linear infinite;
+    }
+
+    #stars::before {
+        background-image: radial-gradient(#ffffff 1px, transparent 1%);
+        background-size: 50px 50px;
+        opacity: 0.5;
+    }
+
+    @keyframes animStar {
+        from {
+            transform: translateY(0);
+        }
+
+        to {
+            transform: translateY(-135rem);
+        }
+    }
+
+    @keyframes animStarRotate {
+        from {
+            transform: rotate(360deg);
+        }
+
+        to {
+            transform: rotate(0);
+        }
+    }
+
+    @keyframes gradient_301 {
+        0% {
+            background-position: 0% 50%;
+        }
+
+        50% {
+            background-position: 100% 50%;
+        }
+
+        100% {
+            background-position: 0% 50%;
+        }
+    }
+
+    @keyframes pulse_3011 {
+        0% {
+            transform: scale(0.75);
+            box-shadow: 0 0 0 0 rgba(0, 0, 0, 0.7);
+        }
+
+        70% {
+            transform: scale(1);
+            box-shadow: 0 0 0 10px rgba(0, 0, 0, 0);
+        }
+
+        100% {
+            transform: scale(0.75);
+            box-shadow: 0 0 0 0 rgba(0, 0, 0, 0);
+        }
+    }
+
+    /* From Uiverse.io by gharsh11032000 */
+    .card {
+        position: relative;
+        width: 300px;
+        height: 200px;
+        background-color: #f2f2f2;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        perspective: 1000px;
+        box-shadow: 0 0 0 5px #ffffff80;
+        transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .card svg {
+        width: 48px;
+        fill: #333;
+        transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .card:hover {
+        transform: scale(1.05);
+        box-shadow: 0 8px 16px rgba(255, 255, 255, 0.2);
+    }
+
+    .card__content {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        padding: 20px;
+        box-sizing: border-box;
+        background-color: #f2f2f2;
+        transform: rotateX(-90deg);
+        transform-origin: bottom;
+        transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .card:hover .card__content {
+        transform: rotateX(0deg);
+    }
+
+    .card__title {
+        margin: 0;
+        font-size: 24px;
+        color: #333;
+        font-weight: 700;
+    }
+
+    .card:hover svg {
+        scale: 0;
+    }
+
+    .card__description {
+        margin: 10px 0 0;
+        font-size: 14px;
+        color: #777;
+        line-height: 1.4;
+    }
+    .fixed-area{
+        background-image:url(./illustration-rain-futuristic-city.jpg) ;
+        height:100%;
+        padding: 80px;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+        
+    }
+</style>
+
+<body>
+    <nav class="navbar navbar-expand-md bg-dark navbar-dark">
+        <div class="container-fluid">
+            <a href="" class="navbar-brand"><span><img src="./leo-removebg-preview.png" alt=""
+                        style="width: 75px; height: 50px;"></span> Bike Showroom</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#my-navbar">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="my-navbar">
+
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a href="./index.html" class="nav-link">HOME</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="./ab.html" class="nav-link active">About Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="./fs.html" class="nav-link">For Booking</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <div class="d-sm-block position-relative overflow-hidden" style="height: 100vh;">
+        <video src="./5198950-uhd_4096_2160_25fps_Trim.mp4" class="position-absolute" autoplay loop
+            height="115%"></video>
+        <div class="position-absolute top-50 start-50 translate-middle text-center">
+            <h1>All Brand and Model Bikes are</h1>
+            <h1>Available Here</h1>
+        </div>
+    </div>
+    <!--  -->
+    <div class="container">
+        <div class="d-md-flex gap-5 text-center py-5">
+            <div class="col-md-6">
+                <img src="./ns.png" alt="" width="650" height="400" class="img-fluid">
+            </div>
+            <div class="col-md-6 align-content-center">
+                <h1 style="color: orangered;">N S 125</h1>
+                <p>The Bajaj Pulsar NS 125 is powered by a 124.45 cc air-cooled engine which produces 12 PS @ 8500 rpm
+                    of power. It has a fuel tank of 12 L and a claimed mileage of 64.75 kmpl. The Bajaj Pulsar NS 125
+                    starts at Rs 99,994 and goes up to Rs 1.07 Lakh. It is available in three variants.</p>
+            </div>
+        </div>
+        <div class="d-md-flex gap-5 text-center py-5">
+            <div class="col-md-6 order-md-2">
+                <img src="./images.jpeg" alt="" width="650" height="400" class="img-fluid">
+            </div>
+            <div class="col-md-6 order-md-1 align-content-center">
+                <h1 style="color: rgb(0, 247, 255);">R 1 5 V4</h1>
+                <p>The Yamaha R15 V4 is a 155cc, liquid-cooled, fuel-injected sports bike known for its performance and
+                    sporty design. It features a 6-speed transmission, Variable Valve Actuation (VVA) for optimal power
+                    delivery, and a Traction Control System for enhanced stability. The R15 V4 is also E20 fuel
+                    compatible and offers features like an all-LED headlight and a fully digital instrument cluster.</p>
+            </div>
+
+        </div>
+        <div class="d-md-flex gap-5 text-center py-5">
+            <div class="col-md-6">
+                <img src="./Royal-Enfield.jpg" alt="" width="650" height="400" class="img-fluid">
+            </div>
+            <div class="col-md-6 align-content-center">
+                <h1 style="color: red;">R E classic 350</h1>
+                <p>The Royal Enfield Classic 350 is a popular retro-styled motorcycle known for its classic design and
+                    smooth, laid-back riding experience. It's powered by a 349cc, air/oil-cooled engine and features a
+                    twin downtube spine frame. The bike is offered in multiple color options and variants, with features
+                    like LED lighting, an optional tripper navigation module, and adjustable brake and clutch levers.
+                </p>
+            </div>
+        </div>
+    </div>
+    <!--  -->
+    <!-- fixed area -->
+     <div class="fixed-area text-center">
+        <h1>
+            <span class="text-warning">L E O Bikes</span>
+        </h1>
+        <div class=" d-sm-flex justify-content-center px-5 gap-5 d-grid">
+            <div class="box bg-white rounded p-3 ">
+                <h1><i class="fa-solid fa-dollar-sign"></i></h1>
+                <h3> Sale </h3>
+                <p>
+                    Around 3500+ sale in the last 1 Year.In Kanyakumari
+                </p>
+            </div>
+            <div class="box bg-white rounded p-3 ">
+                <h1><i class="fa-brands fa-skype"></i></h1>
+                <h3> Services </h3>
+                <p>
+                    We providing Best and Quality service with low Price.
+                </p>
+            </div>
+            <div class="box bg-white rounded p-3 ">
+                <h1><i class="fa-solid fa-gift"></i></h1>
+                <h3> Gifts </h3>
+                <p>
+                    Every Bike delivery has an unique Gifts for customer.
+                </p>
+            </div>
+            <div class="box bg-white rounded p-3 ">
+                <h1><i class="fa-solid fa-face-grin-hearts"></i></h1>
+                <h3>offer</h3>
+                <p>
+                    30% offer on spare parts and additional fittings. 
+                </p>
+            </div>
+        </div>
+     </div>
+    <!-- card -->
+    <div class="container-fluid gap-3 align-content-center mt-5">
+        <div class="d-sm-flex justify-content-around gap-3 d-grid">
+            <div class="card">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <path
+                        d="M20 5H4V19L13.2923 9.70649C13.6828 9.31595 14.3159 9.31591 14.7065 9.70641L20 15.0104V5ZM2 3.9934C2 3.44476 2.45531 3 2.9918 3H21.0082C21.556 3 22 3.44495 22 3.9934V20.0066C22 20.5552 21.5447 21 21.0082 21H2.9918C2.44405 21 2 20.5551 2 20.0066V3.9934ZM8 11C6.89543 11 6 10.1046 6 9C6 7.89543 6.89543 7 8 7C9.10457 7 10 7.89543 10 9C10 10.1046 9.10457 11 8 11Z">
+                        <img src="./img (1).jpg" alt="" width="100%">
+                    </path>
+                </svg>
+                <div class="card__content">
+                    <p class="card__title">Up Comming..</p>
+                    <p class="card__description">Rady to Launch in <span class="text-warning">INDIA</span>,we got a
+                        approval licence for our road Conditions, It is a POwer full Mchine Handle is Safe,Have a nice
+                        <span class="text-warning">RIDE !</span>
+                    </p>
+                </div>
+                
+            </div>
+            
+            <div class="card">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <path
+                        d="M20 5H4V19L13.2923 9.70649C13.6828 9.31595 14.3159 9.31591 14.7065 9.70641L20 15.0104V5ZM2 3.9934C2 3.44476 2.45531 3 2.9918 3H21.0082C21.556 3 22 3.44495 22 3.9934V20.0066C22 20.5552 21.5447 21 21.0082 21H2.9918C2.44405 21 2 20.5551 2 20.0066V3.9934ZM8 11C6.89543 11 6 10.1046 6 9C6 7.89543 6.89543 7 8 7C9.10457 7 10 7.89543 10 9C10 10.1046 9.10457 11 8 11Z">
+                        <img src="./img (4).jpg" alt="" width="100%">
+                    </path>
+                </svg>
+                <div class="card__content">
+                    <p class="card__title">ALL Round performance..</p>
+                    <p class="card__description">The <span class="text-primary">Yamaha MT-15</span>, particularly the V2.0, boasts several special features, including upside-down front forks, E20 fuel compatibility, and a traction control system
+                    </p>
+                </div>
+            </div>
+            <div class="card">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <path
+                        d="M20 5H4V19L13.2923 9.70649C13.6828 9.31595 14.3159 9.31591 14.7065 9.70641L20 15.0104V5ZM2 3.9934C2 3.44476 2.45531 3 2.9918 3H21.0082C21.556 3 22 3.44495 22 3.9934V20.0066C22 20.5552 21.5447 21 21.0082 21H2.9918C2.44405 21 2 20.5551 2 20.0066V3.9934ZM8 11C6.89543 11 6 10.1046 6 9C6 7.89543 6.89543 7 8 7C9.10457 7 10 7.89543 10 9C10 10.1046 9.10457 11 8 11Z">
+                        <img src="./Royal-Enfield.jpg" alt="" width="100%">
+                    </path>
+                </svg>
+                <div class="card__content">
+                    <p class="card__title">Master Piece</p>
+                    <p class="card__description">For a Royal Enfield 350, here are some caption ideas: "Born in a middle-class family, but my Enfield made me <span class="text-danger">ROYAL</span>." "Riding never becomes old, every bend is a new <span class="text-danger">Adventure</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--  -->
+    <footer class="container-fluid bg-dark text-light py-5 mt-5">
+    <div class="row text-center text-sm-start">
+        <div class="col-sm-6 col-md-4 col-lg-2 mb-4">
+            <h5>About Us</h5>
+            <p>Contact Us</p>
+            <p>About Us</p>
+            <p>LEO Bikes</p>
+        </div>
+        <div class="col-sm-6 col-md-4 col-lg-2 mb-4">
+            <h5>Group Companies</h5>
+            <p>Yamaha</p>
+            <p>Bajaj</p>
+            <p>Royal Enfield</p>
+        </div>
+        <div class="col-sm-6 col-md-4 col-lg-2 mb-4">
+            <h5>Help</h5>
+            <p>Payment</p>
+            <p>Orders</p>
+            <p>Exchange</p>
+        </div>
+        <div class="col-sm-6 col-md-4 col-lg-2 mb-4">
+            <h5>Consumer Policy</h5>
+            <p>Cancellation</p>
+            <p>Terms and Policy</p>
+            <p>Privacy & Security</p>
+        </div>
+        <div class="col-sm-6 col-md-6 col-lg-2 mb-4">
+            <h5>Mail Us</h5>
+            <p>leobikes74@gmail.com</p>
+            <h5>Social</h5>
+            <div class="d-flex gap-3 fs-4">
+                <i class="fa-brands fa-square-facebook text-light"></i>
+                <i class="fa-brands fa-youtube text-light"></i>
+                <i class="fa-brands fa-x-twitter text-light"></i>
+                <i class="fa-brands fa-instagram text-light"></i>
+            </div>
+        </div>
+        <div class="col-sm-6 col-md-6 col-lg-2 mb-4">
+            <h5>Registered Office Address</h5>
+            <p>LEO Bikes,</p>
+            <p>Nagercoil,</p>
+            <p>Kanyakumari.</p>
+            <p>Tel: <span class="text-primary">1234567890</span> / <span class="text-primary">0987654321</span></p>
+        </div>
+    </div>
+
+    <hr class="bg-light">
+
+    <div class="row justify-content-center text-center align-items-center mt-4">
+        <div class="col-6 col-sm-auto mb-3">
+            <img src="./sell-image-9de8ef.svg" alt="" class="me-2">Become a Seller
+        </div>
+        <div class="col-6 col-sm-auto mb-3">
+            <img src="./advertise-image-866c0b.svg" alt="" class="me-2">Advertise
+        </div>
+        <div class="col-6 col-sm-auto mb-3">
+            <img src="./gift-cards-image-d7ff24.svg" alt="" class="me-2">Gift Cards
+        </div>
+        <div class="col-6 col-sm-auto mb-3">
+            <img src="./help-centre-image-c4ace8.svg" alt="" class="me-2">Help Center
+        </div>
+        
+    </div>
+</footer>
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>
